@@ -7,7 +7,7 @@ var env = bldr.Environment;
 
 var srvs = bldr.Services;
 {
-    srvs.AddDbContext<TicTacToeDbContext>(opts => opts.UseSqlite("Data Source = Game.db"));
+    srvs.AddDbContext<GameDbContext>(opts => opts.UseSqlite("Data Source = Game.db"));
 }
 
 var app = bldr.Build();

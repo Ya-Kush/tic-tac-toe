@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace TicTacToe.Back.Data;
 
-public sealed class TicTacToeDbContext(DbContextOptions<TicTacToeDbContext> opts) : DbContext(opts)
+public sealed class GameDbContext(DbContextOptions<GameDbContext> opts) : DbContext(opts)
 {
     public DbSet<Session> Sessions { get; private init; }
     public DbSet<Move> Moves { get; private init; }
