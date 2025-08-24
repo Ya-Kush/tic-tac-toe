@@ -1,6 +1,19 @@
-var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
+using TicTacToe.Back.Data;
+using Microsoft.EntityFrameworkCore;
 
-app.MapGet("/", () => "Hello World!");
+var bldr = WebApplication.CreateBuilder(args);
+var conf = bldr.Configuration;
+var env = bldr.Environment;
 
-app.Run();
+var srvs = bldr.Services;
+{
+    srvs.AddDbContext<TicTacToeDbContext>(opts => opts.UseSqlite("Data Source = Game.db"));
+}
+
+var app = bldr.Build();
+{
+
+    app.MapGet("/", () => "Hello World!");
+
+    app.Run();
+}
