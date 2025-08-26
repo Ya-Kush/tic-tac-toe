@@ -14,9 +14,9 @@ public readonly record struct Result<T>
 
     public Result() => _exceptor = () => new UninitailizedException();
     Result(T? value, Exception? exception = null) => (_value, _exceptor)
-        = (value, exception) is (null, null) ? (default!, () => new NullResultValueException())
-        : (value, exception) is (_, { }) ? (default!, () => exception)
-        : (value!, default(Func<Exception>));
+        = (value, exception) is (null, null) ? (default, () => new NullResultValueException())
+        : (value, exception) is (_, { }) ? (default, () => exception)
+        : (value, default(Func<Exception>));
 
     public static implicit operator Result<T>(T? value) => new(value);
     public static implicit operator Result<T>(Exception exception) => new(default, exception);

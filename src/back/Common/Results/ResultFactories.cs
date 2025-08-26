@@ -4,27 +4,33 @@ public partial record struct Result
 {
     public static Result New() => true;
     public static Result New(Exception exception) => exception;
+
     public static Result Try(Action action)
     {
-        try { action(); return New(); }
-        catch (Exception e) { return e; }
-    }
-    public async static Task<Result> TryAsync(Func<Task> action)
-    {
-        try { await action(); return New(); }
+        try { action(); return true; }
         catch (Exception e) { return e; }
     }
 
-    public static Result<T> New<T>(T? value) => value;
-    public static Result<T> New<T>(Exception exception) => exception;
-    public static Result<T> Try<T>(Func<T> producer)
+
+    public static async ValueTask<Result> NewAsync(Task task)
     {
-        try { return producer(); }
+        try { await task; return true; }
         catch (Exception e) { return e; }
     }
-    public async static Task<Result<T>> TryAsync<T>(Func<Task<T>> producer)
+    public static async ValueTask<Result> NewAsync(ValueTask task)
     {
-        try { return await producer(); }
+        try { await task; return true; }
+        catch (Exception e) { return e; }
+    }
+
+    public static async ValueTask<Result> TryAsync(Func<Task> action)
+    {
+        try { await action(); return true; }
+        catch (Exception e) { return e; }
+    }
+    public static async ValueTask<Result> TryAsync(Func<ValueTask> action)
+    {
+        try { await action(); return true; }
         catch (Exception e) { return e; }
     }
 }
@@ -32,6 +38,7 @@ public partial record struct Result
 public static class ResultFromExtensions
 {
     public static Result ToResult(this Exception exception) => exception;
-    public static Result<T> ToResult<T>(this Exception exception) => exception;
-    public static Result<T> ToResult<T>(this T? value) => value;
+
+    public static async ValueTask<Result> ToResultAsync(this Task task) => await Result.NewAsync(task);
+    public static async ValueTask<Result> ToResultAsync(this ValueTask task) => await Result.NewAsync(task);
 }
