@@ -16,7 +16,7 @@ namespace TicTacToe.Back.Data.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "TEXT", nullable: false),
-                    Size = table.Column<uint>(type: "INTEGER", nullable: false),
+                    Size = table.Column<int>(type: "INTEGER", nullable: false),
                     Winner = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
@@ -32,8 +32,8 @@ namespace TicTacToe.Back.Data.Migrations
                     SessionId = table.Column<Guid>(type: "TEXT", nullable: false),
                     Player = table.Column<int>(type: "INTEGER", nullable: false),
                     Figure = table.Column<int>(type: "INTEGER", nullable: false),
-                    Column = table.Column<uint>(type: "INTEGER", nullable: false),
-                    Row = table.Column<uint>(type: "INTEGER", nullable: false)
+                    Column = table.Column<int>(type: "INTEGER", nullable: false),
+                    Row = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {

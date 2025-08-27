@@ -3,7 +3,7 @@ namespace TicTacToe.Back.Models;
 public sealed class Session
 {
     public Guid Id { get; }
-    public uint Size { get; }
+    public int Size { get; }
     public Figure? Winner { get; private set; }
 
     public bool IsEnded => Winner is { };
@@ -11,9 +11,11 @@ public sealed class Session
     readonly HashSet<Move> _moves = new(ReferenceEqualityComparer.Instance);
     public IEnumerable<Move> Moves => _moves;
 
-    Session(Guid id, uint size, Figure? winner) => (Id, Size, Winner) = (id, size, winner);
+    Session(Guid id, int size, Figure? winner) => (Id, Size, Winner) = (id, size, winner);
 
-    public static Session New(uint size) => new(Guid.CreateVersion7(), size, null);
+    public static Session New(int size)
+        => size < 0 ? throw new ArgumentOutOfRangeException(nameof(size), "Must be not negative.")
+        : new(Guid.CreateVersion7(), size, null);
     public Move MakeMove(Figure player, Figure figure, Position position) => Move.New(this, player, figure, position);
     public void SetWinner(Figure winner) => Winner = IsEnded ? throw new InvalidOperationException() : winner;
 

@@ -38,11 +38,11 @@ namespace TicTacToe.Back.Data.Migrations
 
                     b.ComplexProperty<Dictionary<string, object>>("Position", "TicTacToe.Back.Models.Move.Position#Position", b1 =>
                         {
-                            b1.Property<uint>("Column")
+                            b1.Property<int>("Column")
                                 .HasColumnType("INTEGER")
                                 .HasColumnName("Column");
 
-                            b1.Property<uint>("Row")
+                            b1.Property<int>("Row")
                                 .HasColumnType("INTEGER")
                                 .HasColumnName("Row");
                         });
@@ -61,7 +61,7 @@ namespace TicTacToe.Back.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<uint>("Size")
+                    b.Property<int>("Size")
                         .HasColumnType("INTEGER");
 
                     b.Property<int?>("Winner")
