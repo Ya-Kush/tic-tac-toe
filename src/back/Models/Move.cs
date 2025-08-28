@@ -2,13 +2,19 @@ namespace TicTacToe.Back.Models;
 
 public sealed class Move
 {
+    const string GettingNullSessionExceptionMessage = "Attempt to get not initialized 'Move.Session' auto included property. Inspect your code for calling 'IgnoreAutoIncludes'.";
+
     public Guid Id { get; }
     public Guid SessionId { get; }
     public Figure Player { get; }
     public Figure Figure { get; }
 
     public Position Position { get; private init; }
-    public Session Session { get; private init; } = null!;
+    public Session Session
+    {
+        get => field ?? throw new InvalidOperationException(GettingNullSessionExceptionMessage);
+        private init;
+    }
 
     Move(Guid id, Guid sessionId, Figure player, Figure figure)
         => (Id, SessionId, Player, Figure) = (id, sessionId, player, figure);

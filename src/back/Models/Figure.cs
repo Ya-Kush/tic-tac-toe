@@ -1,8 +1,13 @@
 namespace TicTacToe.Back.Models;
 
-public enum Figure
+public enum Figure { None, Circle, Cross }
+
+public static class FigureMethods
 {
-    None = 0,
-    Circle = 1,
-    Cross = 2
+    public static Figure Swap(this Figure figure) => figure switch
+    {
+        Figure.Circle => Figure.Cross,
+        Figure.Cross => Figure.Circle,
+        _ => Figure.None
+    };
 }

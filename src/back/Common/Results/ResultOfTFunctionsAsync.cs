@@ -5,6 +5,7 @@ public static class ResultOfTFunctionsAsync
     public static async ValueTask<Result<T>> PeekAsync<T>(this ValueTask<Result<T>> resTask, Func<T, ValueTask>? onSuccess = null, Func<Exception, ValueTask>? onFail = null) => await (await resTask).PeekAsync(onSuccess, onFail);
     public static async ValueTask<Result<T>> PeekAsync<T>(this ValueTask<Result<T>> resTask, Action<T>? onSuccess = null, Action<Exception>? onFail = null) => (await resTask).Peek(onSuccess, onFail);
     public static async ValueTask<Result<T>> PeekAsync<T>(this Result<T> res, Func<T, ValueTask>? onSuccess = null, Func<Exception, ValueTask>? onFail = null)
+    #warning CA2012
     { await (res.Successful ? onSuccess?.Invoke(res.Value) : onFail?.Invoke(res.Exception) ?? ValueTask.CompletedTask)!.Value; return res; }
 
     public static async ValueTask<Result<R>> BindAsync<T, R>(this ValueTask<Result<T>> resTask, Func<T, ValueTask<Result<R>>> onSuccess, Func<Exception, ValueTask<Result<R>>>? onFail = null) => await (await resTask).BindAsync(onSuccess, onFail);
