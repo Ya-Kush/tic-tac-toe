@@ -78,7 +78,7 @@ namespace TicTacToe.Back.Data.Migrations
                     b.HasOne("TicTacToe.Back.Models.Session", "Session")
                         .WithMany("Moves")
                         .HasForeignKey("SessionId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Session");

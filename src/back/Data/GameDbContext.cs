@@ -19,7 +19,7 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> opts) : DbCont
         session.HasKey(s => s.Id).HasName($"{nameof(Session)}Id");
         session.Property(s => s.Size);
         session.Property(s => s.Winner);
-        session.HasMany(s => s.Moves).WithOne(m => m.Session).OnDelete(DeleteBehavior.NoAction);
+        session.HasMany(s => s.Moves).WithOne(m => m.Session).OnDelete(DeleteBehavior.Cascade);
         session.Navigation(s => s.Moves).AutoInclude();
     }
     void OnMoveCreating(EntityTypeBuilder<Move> move)

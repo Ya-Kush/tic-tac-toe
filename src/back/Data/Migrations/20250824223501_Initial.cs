@@ -42,7 +42,8 @@ namespace TicTacToe.Back.Data.Migrations
                         name: "FK_Moves_Sessions_SessionId",
                         column: x => x.SessionId,
                         principalTable: "Sessions",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
