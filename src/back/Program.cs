@@ -1,6 +1,7 @@
 using TicTacToe.Back.Data;
 using Microsoft.EntityFrameworkCore;
 using TicTacToe.Back.Services;
+using TicTacToe.Back.Services.Options;
 
 var bldr = WebApplication.CreateBuilder(args);
 var conf = bldr.Configuration;
@@ -14,6 +15,13 @@ var srvs = bldr.Services;
         .BindConfiguration(GameOptions.SectionName)
         .ValidateDataAnnotations()
         .ValidateOnStart();
+
+    srvs.ConfigureOptions<ConfigureRandomGameOptions>();
+    srvs.AddOptions<RandomFigureGameOptions>()
+        .ValidateDataAnnotations()
+        .ValidateOnStart();
+
+    srvs.AddScoped<IGameService, RandomFigureGameService>();
 }
 
 var app = bldr.Build();
