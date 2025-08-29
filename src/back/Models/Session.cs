@@ -16,14 +16,14 @@ public sealed class Session
     public static Session New(int size)
         => size < 0 ? throw new ArgumentOutOfRangeException(nameof(size), "Must be not negative.")
         : new(Guid.CreateVersion7(), size, null);
+
     public Move MakeMove(Figure player, Figure figure, Position position) => Move.New(this, player, figure, position);
     public void SetWinner(Figure winner) => Winner = IsEnded ? throw new InvalidOperationException() : winner;
 
     internal static Move Sync(Move move)
     {
-        if (move.Session._moves.Any(m => m.Position == move.Position))
-            throw new InvalidOperationException($"{nameof(Moves)} already contains {nameof(move)} with the same {nameof(move.Position)}.");
-
+        if (!move.Session._moves.Contains(move) && move.Session._moves.Any(m => m.Position == move.Position))
+            throw new InvalidOperationException($"{nameof(Moves)} already contains move with the same {nameof(move.Position)}.");
         move.Session._moves.Add(move);
         return move;
     }

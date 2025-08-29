@@ -21,7 +21,6 @@ namespace TicTacToe.Back.Data.Migrations
             modelBuilder.Entity("TicTacToe.Back.Models.Move", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Figure")
@@ -55,7 +54,6 @@ namespace TicTacToe.Back.Data.Migrations
             modelBuilder.Entity("TicTacToe.Back.Models.Session", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Size")

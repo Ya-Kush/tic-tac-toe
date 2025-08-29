@@ -4,7 +4,7 @@ public enum Figure { None, Circle, Cross }
 
 public static class FigureMethods
 {
-    public static Figure Swap(this Figure figure) => figure switch
+    public static Figure Opposite(this Figure figure) => figure switch
     {
         Figure.Circle => Figure.Cross,
         Figure.Cross => Figure.Circle,

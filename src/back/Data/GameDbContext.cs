@@ -17,6 +17,7 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> opts) : DbCont
     void OnSessionCreating(EntityTypeBuilder<Session> session)
     {
         session.HasKey(s => s.Id).HasName($"{nameof(Session)}Id");
+        session.Property(s => s.Id).ValueGeneratedNever();
         session.Property(s => s.Size);
         session.Property(s => s.Winner);
         session.HasMany(s => s.Moves).WithOne(m => m.Session).OnDelete(DeleteBehavior.Cascade);
@@ -25,6 +26,7 @@ public sealed class GameDbContext(DbContextOptions<GameDbContext> opts) : DbCont
     void OnMoveCreating(EntityTypeBuilder<Move> move)
     {
         move.HasKey(m => m.Id).HasName($"{nameof(Move)}Id");
+        move.Property(m => m.Id).ValueGeneratedNever();
         move.Property(m => m.Player);
         move.Property(m => m.Figure);
         move.ComplexProperty(m => m.Position, position =>
