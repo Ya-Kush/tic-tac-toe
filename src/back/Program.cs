@@ -19,11 +19,12 @@ var srvs = bldr.Services;
         .ValidateDataAnnotations()
         .ValidateOnStart();
 
-    srvs.ConfigureOptions<ConfigureRandomGameOptions>();
-    srvs.AddOptions<RandomFigureGameOptions>()
+    srvs.AddOptions<RandomFigureOptions>()
+        .BindConfiguration(RandomFigureOptions.SectionName)
         .ValidateDataAnnotations()
         .ValidateOnStart();
 
+    srvs.AddScoped<IRandomFigureService, RandomFigureService>();
     srvs.AddScoped<IGameService, RandomFigureGameService>();
 
     srvs.AddHealthChecks();

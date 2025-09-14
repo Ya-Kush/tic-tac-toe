@@ -8,12 +8,13 @@ using TicTacToe.Back.Services.Options;
 
 namespace TicTacToe.Back.Services;
 
-public sealed class RandomFigureGameService(IOptions<RandomFigureGameOptions> options, GameDbContext dbContext) : IGameService
+public sealed class RandomFigureGameService(
+    IOptions<GameOptions> options,
+    IRandomFigureService random,
+    GameDbContext db
+) : IGameService
 {
-    readonly GameDbContext _db = dbContext;
-
-    public int RandomDelay { get; } = options.Value.Every;
-    public float RandomProbability { get; } = options.Value.Probability;
+    readonly GameDbContext _db = db;
     public int GameSize { get; } = options.Value.Size;
 
     public IQueryable<Session> Sessions => _db.Sessions;
@@ -34,15 +35,9 @@ public sealed class RandomFigureGameService(IOptions<RandomFigureGameOptions> op
     public async Task<Result<Move>> MakeMoveAsync(Guid sessionId, Figure player, Position position, CancellationToken cancel = default)
         => await FindSessionAsync(sessionId, cancel).AsValueTask()
             .BindAsync(s => s.IsEnded ? new InvalidOperationException($"The game session is done.").ToResult<Session>() : s)
-            .BindAsync(s => Result.Try(() => s.MakeMove(player, GetPlayerFigure(s, player), position)))
+            .BindAsync(s => Result.Try(() => s.MakeMove(player, random.GetPlayerFigure(s, player), position)))
             .PeekAsync(move => { if (IsWinning(move)) move.Session.SetWinner(move.Figure); })
             .PeekAsync(async _ => await _db.SaveChangesAsync(cancel));
-
-    Figure GetPlayerFigure(Session session, Figure player)
-        => RandomDelay > 0
-        && (session.Moves.Count() % RandomDelay == RandomDelay - 1)
-        && Random.Shared.NextDouble() < RandomProbability
-        ? player.Opposite() : player;
 
     internal static bool IsWinning(Move move)
     {
@@ -51,7 +46,7 @@ public sealed class RandomFigureGameService(IOptions<RandomFigureGameOptions> op
         bool onSameRow(Move m) => m.Position.Row == move.Position.Row;
         bool onSameColumn(Move m) => m.Position.Column == move.Position.Column;
         bool onMainDiagonal(Move m) => m.Position.Row == m.Position.Column;
-        bool onAntiDiagonal(Move m) => m.Position.Row + m.Position.Column == size-1;
+        bool onAntiDiagonal(Move m) => m.Position.Row + m.Position.Column == size - 1;
         lock (move.Session.Moves)
         {
             var moves = move.Session.Moves;

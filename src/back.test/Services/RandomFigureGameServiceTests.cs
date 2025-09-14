@@ -29,12 +29,14 @@ public sealed class RandomFigureGameServiceTests : IDisposable
         return _connection;
     }
 
-    RandomFigureGameService GetRandomFigureGameService(RandomFigureGameOptions options, [CallerMemberName] string? name = null)
+    RandomFigureGameService GetRandomFigureGameService(int size, RandomFigureOptions options, [CallerMemberName] string? name = null)
     {
         var dbOpts = new DbContextOptionsBuilder<GameDbContext>().UseSqlite(GetSqliteConnection(name ??= "shared")).Options;
         var dbContext = new GameDbContext(dbOpts);
         dbContext.Database.EnsureCreated();
-        var service = new RandomFigureGameService(Options.Create(options), dbContext);
+        var rfs = new RandomFigureService(Options.Create(options));
+        var go = Options.Create(new GameOptions { Size = size });
+        var service = new RandomFigureGameService(go, rfs, dbContext);
         return service;
     }
     static Session GetSessionWithMoves(Figure[][] field)
@@ -52,7 +54,7 @@ public sealed class RandomFigureGameServiceTests : IDisposable
     public async Task CreateSingleSessionTest()
     {
         var size = 3;
-        var service = GetRandomFigureGameService(new() { Every = 0, Size = size });
+        var service = GetRandomFigureGameService(size, new() { Every = 0 });
         var session = await service.CreateSessionAsync();
 
         Assert.Single(service.Sessions);
@@ -63,7 +65,7 @@ public sealed class RandomFigureGameServiceTests : IDisposable
     [Fact]
     public async Task CreateSomeSessionsTest()
     {
-        var service = GetRandomFigureGameService(new() { Every = 0, Size = 3 });
+        var service = GetRandomFigureGameService(3, new() { Every = 0 });
         var sessions = (Session[])[
             await service.CreateSessionAsync(),
             await service.CreateSessionAsync(),
@@ -76,7 +78,7 @@ public sealed class RandomFigureGameServiceTests : IDisposable
     [Fact]
     public async Task FindSessionTest()
     {
-        var service = GetRandomFigureGameService(new() { Every = 0, Size = 3 });
+        var service = GetRandomFigureGameService(3, new() { Every = 0 });
         var session = await service.CreateSessionAsync();
         for (var i = 0; i < 5; i++) await service.CreateSessionAsync();
 
@@ -91,7 +93,7 @@ public sealed class RandomFigureGameServiceTests : IDisposable
     [Fact]
     public async Task MakeSomeMovesForDifferentSessionsTest()
     {
-        var service = GetRandomFigureGameService(new() { Every = 0, Size = 3 });
+        var service = GetRandomFigureGameService(3, new() { Every = 0 });
         var sessions = (Session[])[
             await service.CreateSessionAsync(),
             await service.CreateSessionAsync(),
@@ -115,8 +117,8 @@ public sealed class RandomFigureGameServiceTests : IDisposable
     [Fact]
     public async Task MakeSomeMovesWithRandomizationTest()
     {
-        var options = new RandomFigureGameOptions { Every = 1, Probability = 1F, Size = 3 };
-        var service = GetRandomFigureGameService(options);
+        var options = new RandomFigureOptions { Every = 1, Probability = 1F };
+        var service = GetRandomFigureGameService(3, options);
         var session = await service.CreateSessionAsync();
         var figure = Figure.Cross;
         var movesResults = (Result<Move>[])[
@@ -175,7 +177,7 @@ public sealed class RandomFigureGameServiceTests : IDisposable
     [Fact]
     public async Task MakeWinningMoveTest()
     {
-        var service = GetRandomFigureGameService(new() { Size = 3 });
+        var service = GetRandomFigureGameService(3, new());
         var session = await service.CreateSessionAsync();
         var figure = Figure.Cross;
         var moveResults = (Result<Move>[])[

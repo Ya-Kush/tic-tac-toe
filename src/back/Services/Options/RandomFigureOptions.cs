@@ -2,11 +2,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace TicTacToe.Back.Services.Options;
 
-public sealed class RandomFigureGameOptions
+public sealed class RandomFigureOptions
 {
-    public const string SectionName = "Options.RandomFigureGame";
-
-    public int Size { get; set; }
+    public const string SectionName = "Options.RandomFigure";
 
     [Required, Range(0, int.MaxValue)]
     public int Every { get; set; }
